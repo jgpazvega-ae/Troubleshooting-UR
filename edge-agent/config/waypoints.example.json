@@ -1,0 +1,41 @@
+{
+  "siteId": "cliente-demo-planta1",
+  "robot": {
+    "model": "UR10e",
+    "ftpProgramsPath": "/programs"
+  },
+  "waypoints": [
+    {
+      "id": "bin_a_pick",
+      "label": "bin A",
+      "templateNodeId": "wp_bin_a_pick",
+      "aliases": ["contenedor A", "caja A", "bandeja A"]
+    },
+    {
+      "id": "bin_b_pick",
+      "label": "bin B",
+      "templateNodeId": "wp_bin_b_pick",
+      "aliases": ["contenedor B", "caja B", "bandeja B"]
+    },
+    {
+      "id": "box_3_place",
+      "label": "caja 3",
+      "templateNodeId": "wp_box_3_place",
+      "aliases": ["caja de salida 3", "estación 3"]
+    },
+    {
+      "id": "home",
+      "label": "posición de reposo",
+      "templateNodeId": "wp_home",
+      "aliases": ["home", "posición inicial"]
+    }
+  ],
+  "subprograms": [
+    {
+      "id": "pick_and_place_estacion_2",
+      "label": "ciclo de pick and place de la estación 2",
+      "templateSubprogramId": "sub_pick_place_station2",
+      "aliases": ["ciclo estación 2", "paletizado estación 2"]
+    }
+  ]
+}

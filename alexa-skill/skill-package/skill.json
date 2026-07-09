@@ -1,0 +1,41 @@
+{
+  "manifest": {
+    "publishingInformation": {
+      "locales": {
+        "es-ES": {
+          "name": "Control de tareas UR",
+          "summary": "Dicta una tarea y genera el programa para el robot Universal Robots del cliente.",
+          "description": "Permite a un operario describir en lenguaje natural la tarea que debe realizar un robot colaborativo Universal Robots. La skill interpreta la orden contra el catálogo de posiciones ya enseñadas en el robot del cliente, genera un programa PolyScope (.urp) con movimientos en modo OptiMove y lo entrega al robot correspondiente para su revisión y ejecución.",
+          "examplePhrases": [
+            "Alexa, pide a control de tareas que coja la pieza del bin A y la deje en la caja 3",
+            "Alexa, dile a control de tareas que repita dos veces el ciclo de la estación 2"
+          ],
+          "keywords": ["robot", "cobot", "universal robots", "polyscope", "automatización"]
+        }
+      },
+      "isAvailableWorldwide": false,
+      "testingInstructions": "Requiere un siteId de prueba dado de alta en la tabla de sites y un edge-agent conectado a URSim para validar el flujo completo sin robot físico.",
+      "category": "SMART_HOME",
+      "distributionCountries": ["ES", "MX"]
+    },
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "sourceDir": "lambda"
+        },
+        "interfaces": []
+      }
+    },
+    "manifestVersion": "1.0",
+    "permissions": [
+      { "name": "alexa::devices:all:notifications:write" }
+    ],
+    "privacyAndCompliance": {
+      "allowsPurchases": false,
+      "usesPersonalInfo": false,
+      "isChildDirected": false,
+      "isExportCompliant": true,
+      "containsAds": false
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ur-task-dictation-skill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Alexa custom skill: dicta una tarea y publica un TaskPlan validado para el edge-agent del cliente.",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test test"
+  },
+  "dependencies": {
+    "ask-sdk-core": "^2.14.0",
+    "ask-sdk-model": "^1.44.0",
+    "@anthropic-ai/sdk": "^0.32.0",
+    "@aws-sdk/client-iot-data-plane": "^3.600.0",
+    "@aws-sdk/client-dynamodb": "^3.600.0",
+    "@aws-sdk/lib-dynamodb": "^3.600.0",
+    "ajv": "^8.13.0",
+    "uuid": "^9.0.1"
+  }
+}
