@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PLANTILLA BASE - NO es un .urp real exportado por PolyScope.
+
+  Esta plantilla ilustra la estructura de nodos que el motor de plantillas
+  (src/services/urpTemplateEngine.js) necesita encontrar para poder insertar
+  los pasos del TaskPlan. El formato .urp real de PolyScope es propietario,
+  no está documentado oficialmente por Universal Robots y varía entre
+  versiones (CB3 / e-Series / PolyScope X).
+
+  ANTES de usar en producción:
+    1. En el robot real (o en URSim de la versión de PolyScope del cliente),
+       un técnico debe crear un programa que contenga, para cada waypoint y
+       subprograma del catálogo (config/waypoints.json), un nodo Waypoint y
+       un nodo Move en modo OptiMove ya enseñados y verificados en el robot.
+    2. Exportar ese .urp real desde el pendant.
+    3. Sustituir este archivo por ese .urp real, conservando los mismos
+       valores de "id"/"name" que aparecen en config/waypoints.json
+       (templateNodeId / templateSubprogramId), para que
+       urpTemplateEngine.js pueda localizarlos.
+    4. Ajustar los selectores en urpTemplateEngine.js si los nombres de
+       etiqueta/atributo reales difieren de los usados aquí.
+-->
+<URProgram createdIn="5.15.0" lastSavedIn="5.15.0" name="__PROGRAM_NAME__" directory="/programs">
+  <Installation name="default" />
+
+  <MainProgram runOnlyOnce="false">
+
+    <!-- Waypoints ya enseñados en el robot real. Cada uno referenciado por
+         "templateNodeId" desde config/waypoints.json -->
+    <Waypoints>
+      <Waypoint id="wp_bin_a_pick" kind="fixed" />
+      <Waypoint id="wp_bin_b_pick" kind="fixed" />
+      <Waypoint id="wp_box_3_place" kind="fixed" />
+      <Waypoint id="wp_home" kind="fixed" />
+    </Waypoints>
+
+    <!-- Subprogramas ya enseñados (ciclos completos), referenciados por
+         "templateSubprogramId" -->
+    <Subprograms>
+      <Subprogram id="sub_pick_place_station2" />
+    </Subprograms>
+
+    <!-- El motor de plantillas inserta aquí la secuencia de nodos Move /
+         SetIO (gripper) / Wait / CallSubprogram / Loop generada a partir
+         de los steps del TaskPlan. Todo nodo Move se fuerza a
+         motionType="OptiMove". -->
+    <Sequence id="generated_sequence">
+      <!-- __GENERATED_STEPS__ -->
+    </Sequence>
+
+  </MainProgram>
+</URProgram>

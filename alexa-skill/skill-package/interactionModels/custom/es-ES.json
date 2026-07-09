@@ -1,0 +1,61 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "control de tareas",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "DictateTaskIntent",
+          "slots": [
+            {
+              "name": "TaskDescription",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "quiero que {TaskDescription}",
+            "haz que el robot {TaskDescription}",
+            "dile al robot que {TaskDescription}",
+            "realiza la tarea de {TaskDescription}",
+            "pide al robot que {TaskDescription}",
+            "necesito que el robot {TaskDescription}"
+          ]
+        },
+        {
+          "name": "ConfirmPlanIntent",
+          "samples": [
+            "confirmar",
+            "sí, confirma",
+            "adelante",
+            "envíalo",
+            "confirmo la tarea"
+          ]
+        },
+        {
+          "name": "RejectPlanIntent",
+          "samples": [
+            "cancela la tarea",
+            "no es correcto",
+            "cancelar",
+            "eso no es lo que quería"
+          ]
+        }
+      ]
+    }
+  }
+}

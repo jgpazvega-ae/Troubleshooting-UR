@@ -1,0 +1,10 @@
+node_modules/
+*.log
+
+# Configuración y secretos reales de cada instalación, nunca a git
+edge-agent/config/site.env
+edge-agent/config/waypoints.json
+edge-agent/certs/
+
+.env
+.DS_Store
